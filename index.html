@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Sunday Edit - thoughtful stories on creativity, culture, food and everyday living.">
+<title>The Sunday Edit | Stories for Slower Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff8f0;--peach:#f1d8c8;--peach-deep:#d98f70;--ink:#302d2a;--muted:#77716b;--line:#eadfd5;--paper:#fffdf9;--max:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+.topline{background:var(--ink);color:#fff8f0;text-align:center;padding:8px 12px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
+header{background:rgba(255,248,240,.94);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:"Playfair Display",serif;font-size:25px;font-weight:700;letter-spacing:-.8px}
+.logo span{color:var(--peach-deep)}
+.nav-links{display:flex;gap:29px;font-size:12px;color:#615b55}
+.nav-links a:hover{color:var(--peach-deep)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.subscribe-link{font-size:11px;font-weight:700;border-bottom:1px solid var(--peach-deep);padding-bottom:4px}
+.menu-toggle{display:none;background:none;border:0;font-size:25px;color:var(--ink)}
+.hero{padding:76px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:55px;align-items:center}
+.eyebrow{color:var(--peach-deep);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:18px}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(47px,6vw,75px);letter-spacing:-1.8px;max-width:510px}
+.hero-copy{font-size:14px;color:var(--muted);max-width:430px;margin:23px 0 28px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--ink);color:#fff;padding:13px 20px;border:1px solid var(--ink);font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;transition:.2s}
+.button:hover{background:var(--peach-deep);border-color:var(--peach-deep);transform:translateY(-2px)}
+.hero-image{height:470px;width:100%;object-fit:cover;display:block}
+.hero-caption{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px;padding-top:10px}
+.hero-caption span:last-child{color:var(--peach-deep);text-transform:uppercase;letter-spacing:1px}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;text-align:center;color:#8d8176;font-family:"Playfair Display",serif;font-size:17px;font-style:italic}
+section{padding:82px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.section-head h2{font-size:clamp(34px,4vw,46px)}
+.section-head p{color:var(--muted);font-size:12px;margin-top:7px}
+.view-all{font-size:10px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--peach-deep);padding-bottom:4px;white-space:nowrap}
+.featured-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:25px}
+.article-card{background:var(--paper);border:1px solid var(--line);transition:.25s;display:flex;flex-direction:column}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 14px 35px #47362b0d}
+.article-card img{width:100%;height:260px;object-fit:cover;display:block}
+.article-card.large img{height:340px}
+.article-body{padding:22px 23px 24px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.category{font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--peach-deep);font-weight:700}
+.article-body h3{font-size:25px;margin:10px 0}
+.article-card:not(.large) h3{font-size:20px}
+.article-body p{color:var(--muted);font-size:12px;margin-bottom:18px}
+.article-meta{margin-top:auto;display:flex;gap:13px;color:#948a81;font-size:9px;text-transform:uppercase;letter-spacing:.7px}
+.featured-side{display:grid;gap:20px}
+.featured-side .article-card{display:grid;grid-template-columns:42% 58%}
+.featured-side .article-card img{height:100%;min-height:205px}
+.featured-side .article-body{padding:17px}
+.featured-side .article-body h3{font-size:19px}
+.featured-side .article-body p{font-size:11px;margin-bottom:10px}
+.categories{background:#f5e8dc}
+.category-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category-tile{background:var(--cream);padding:25px 20px;border:1px solid #ead8c9;transition:.2s}
+.category-tile:hover{background:#fff;transform:translateY(-3px)}
+.category-tile span{font-family:"Playfair Display",serif;font-size:24px;display:block;margin-bottom:5px}
+.category-tile small{color:var(--muted);font-size:10px}
+.latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.latest-grid .article-card img{height:210px}
+.latest-grid .article-body h3{font-size:21px}
+.about-box{background:var(--ink);color:var(--cream);padding:55px;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-box h2{font-size:clamp(34px,4vw,48px)}
+.about-box p{font-size:13px;color:#d2c6bc;margin-top:14px}
+.about-mark{font-family:"Playfair Display",serif;font-size:90px;color:var(--peach);text-align:center;line-height:1}
+.newsletter{background:#f1d8c8;text-align:center;padding:72px 0}
+.newsletter h2{font-size:40px}
+.newsletter p{font-size:12px;color:#6f6259;margin:10px 0 22px}
+.news-form{display:flex;max-width:440px;margin:auto;gap:8px}
+.news-form input{flex:1;min-width:0;border:1px solid #d5b9a7;background:#fffaf5;padding:13px 14px;outline:none}
+.news-form input:focus{border-color:var(--ink)}
+.news-form .button{white-space:nowrap}
+footer{padding:34px 0;border-top:1px solid var(--line)}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+.footer-links{display:flex;gap:20px}
+.footer-links a:hover{color:var(--peach-deep)}
+/* Article reading dialog */
+.reader-backdrop{position:fixed;inset:0;background:#201a16a8;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:25px;overflow:auto}
+.reader-backdrop.open{display:flex}
+.reader{width:min(720px,100%);background:var(--paper);padding:clamp(25px,5vw,55px);position:relative;margin:auto}
+.reader-close{position:absolute;right:18px;top:14px;border:0;background:#f2e8df;width:34px;height:34px;font-size:21px}
+.reader .category{display:block;margin:15px 0}
+.reader h2{font-size:clamp(30px,5vw,45px);margin-bottom:12px}
+.reader-meta{font-size:10px;color:var(--muted);margin-bottom:24px}
+.reader img{width:100%;max-height:320px;object-fit:cover;margin-bottom:22px}
+.reader p{font-size:14px;color:#5e5852;margin:0 0 17px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,15px);background:var(--ink);color:#fff;padding:11px 17px;font-size:11px;opacity:0;transition:.2s;pointer-events:none;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.hero-grid{gap:28px}.hero-image{height:390px}.featured-grid{grid-template-columns:1fr}.featured-side{grid-template-columns:1fr 1fr}.featured-side .article-card{display:flex}.featured-side .article-card img{height:170px;min-height:0}.category-row{grid-template-columns:repeat(2,1fr)}.about-box{padding:38px;gap:20px}}
+@media(max-width:650px){
+ .container{width:min(100% - 36px,var(--max))}
+ .nav{height:68px}.menu-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);padding:22px 25px;border-bottom:1px solid var(--line);flex-direction:column;gap:18px}
+ .nav-links.open{display:flex}
+ .subscribe-link{display:none}
+ .hero{padding:50px 0}
+ .hero-grid{grid-template-columns:1fr;gap:30px}
+ h1{font-size:51px}
+ .hero-image{height:330px}
+ section{padding:65px 0}
+ .section-head{align-items:flex-start}
+ .featured-side{grid-template-columns:1fr}
+ .featured-side .article-card{display:grid;grid-template-columns:40% 60%}
+ .featured-side .article-card img{height:100%;min-height:190px}
+ .latest-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .latest-grid .article-card img{height:150px}
+ .latest-grid .article-body{padding:14px}
+ .latest-grid .article-body h3{font-size:18px}
+ .about-box{grid-template-columns:1fr;text-align:center;padding:35px 25px}
+ .about-mark{font-size:65px}
+ .news-form{flex-direction:column}
+ .footer-row{justify-content:center;text-align:center}
+}
+@media(max-width:430px){.latest-grid{grid-template-columns:1fr}.latest-grid .article-card img{height:210px}.category-row{gap:9px}.category-tile{padding:19px 15px}.category-tile span{font-size:21px}.hero-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="topline">A journal for curious minds · New stories every week</div>
+<header><div class="container nav">
+ <a class="logo" href="#home">the sunday <span>edit.</span></a>
+ <nav class="nav-links" id="navLinks"><a href="#stories">Stories</a><a href="#categories">Categories</a><a href="#about">About</a></nav>
+ <div class="nav-right"><a class="subscribe-link" href="#newsletter">GET THE SUNDAY NOTE ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+ <div class="reveal"><p class="eyebrow">Issue No. 08 · The art of everyday</p><h1>Make space for the things that matter.</h1><p class="hero-copy">A little inspiration for a life lived with curiosity. Explore thoughtful stories on creativity, culture, food and finding beauty in the everyday.</p><a class="button" href="#stories">Explore the journal ↗</a></div>
+ <div class="reveal"><img class="hero-image" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1100&q=85" alt="A warm, sunlit creative desk with notebook and coffee"><div class="hero-caption"><span>THE SUNDAY EDITORIAL</span><span>Read slowly. Live fully.</span></div></div>
+</div></section>
+<div class="ticker">“Collect moments, ideas and little reasons to be inspired.”</div>
+<section class="container" id="stories">
+ <div class="section-head reveal"><div><p class="eyebrow">Fresh from the journal</p><h2>Stories worth your time.</h2><p>Ideas and inspiration for your next quiet moment.</p></div><a class="view-all" href="#latest">View all stories ↗</a></div>
+ <div class="featured-grid">
+  <article class="article-card large reveal"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1100&q=85" alt="A beautifully arranged independent boutique interior"><div class="article-body"><span class="category">Culture & Style</span><h3>The joy of finding your own kind of style</h3><p>Personal style isn't about having more. It's about discovering what feels like you, and learning to make thoughtful choices along the way.</p><div class="article-meta"><span>By Maya Ellis</span><span>6 min read</span></div><button class="view-all read-button" data-article="style" style="margin-top:18px;background:none;border:0;align-self:flex-start">Read story ↗</button></div></article>
+  <div class="featured-side">
+   <article class="article-card reveal"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=85" alt="A colourful fresh meal on a table"><div class="article-body"><span class="category">Food & Living</span><h3>A slower approach to everyday cooking</h3><p>Simple ways to make more room for good food.</p><div class="article-meta"><span>4 min read</span></div><button class="view-all read-button" data-article="food" style="margin-top:14px;background:none;border:0;align-self:flex-start">Read story ↗</button></div></article>
+   <article class="article-card reveal"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=85" alt="Notebook and pen on a desk"><div class="article-body"><span class="category">Creativity</span><h3>Give your ideas a little room to grow</h3><p>Why making time to think can change your work.</p><div class="article-meta"><span>5 min read</span></div><button class="view-all read-button" data-article="ideas" style="margin-top:14px;background:none;border:0;align-self:flex-start">Read story ↗</button></div></article>
+  </div>
+ </div>
+</section>
+<section class="categories" id="categories"><div class="container">
+ <div class="section-head reveal"><div><p class="eyebrow">Find your corner</p><h2>Follow your curiosity.</h2></div></div>
+ <div class="category-row">
+  <a class="category-tile reveal" href="#latest" data-category-link="Culture"><span>Culture & style</span><small>Ideas, people and places ↗</small></a>
+  <a class="category-tile reveal" href="#latest" data-category-link="Food"><span>Food & living</span><small>Good things for everyday life ↗</small></a>
+  <a class="category-tile reveal" href="#latest" data-category-link="Creativity"><span>Creativity</span><small>Make, imagine and explore ↗</small></a>
+  <a class="category-tile reveal" href="#latest" data-category-link="Wellbeing"><span>Wellbeing</span><small>Small ways to feel grounded ↗</small></a>
+ </div>
+</div></section>
+<section class="container" id="latest">
+ <div class="section-head reveal"><div><p class="eyebrow">Keep exploring</p><h2>The latest notes.</h2><p>More ideas for the curious.</p></div><span class="view-all">The journal · 2026</span></div>
+ <div class="latest-grid">
+  <article class="article-card reveal" data-latest-category="Wellbeing"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85" alt="Soft morning light over a peaceful landscape"><div class="article-body"><span class="category">Wellbeing</span><h3>Finding a gentler start to your day</h3><p>A few small rituals that make mornings feel more like your own.</p><div class="article-meta"><span>3 min read</span></div><button class="view-all read-button" data-article="morning" style="margin-top:15px;background:none;border:0;align-self:flex-start">Read story ↗</button></div></article>
+  <article class="article-card reveal" data-latest-category="Culture"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=85" alt="Colourful art materials and a creative workspace"><div class="article-body"><span class="category">Culture</span><h3>Why local creative spaces matter</h3><p>The places that bring people together and help ideas travel.</p><div class="article-meta"><span>5 min read</span></div><button class="view-all read-button" data-article="spaces" style="margin-top:15px;background:none;border:0;align-self:flex-start">Read story ↗</button></div></article>
+  <article class="article-card reveal" data-latest-category="Food"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=85" alt="Fresh ingredients arranged on a kitchen table"><div class="article-body"><span class="category">Food</span><h3>The beauty of cooking with the season</h3><p>Let what's fresh guide what's on the table.</p><div class="article-meta"><span>4 min read</span></div><button class="view-all read-button" data-article="season" style="margin-top:15px;background:none;border:0;align-self:flex-start">Read story ↗</button></div></article>
+ </div>
+ <p id="filterMessage" style="font-size:11px;color:var(--muted);margin-top:18px;min-height:18px"></p>
+</section>
+<section class="container" id="about"><div class="about-box reveal"><div><p class="eyebrow" style="color:#e7b59b">A note from the editors</p><h2>A little curiosity goes a long way.</h2><p>The Sunday Edit is an independent editorial concept made for people who enjoy good stories, thoughtful details and fresh perspectives. We believe inspiration can be found in ordinary days.</p></div><div class="about-mark">the<br>little<br>things.</div></div></section>
+<section class="newsletter" id="newsletter"><div class="container reveal"><p class="eyebrow" style="color:#8b5b47">A letter for your Sunday</p><h2>Make room for a good read.</h2><p>Get occasional stories and inspiration in your inbox. This demo form does not save email addresses.</p><form class="news-form" id="newsForm"><input type="email" id="emailInput" placeholder="Your email address" aria-label="Your email address" required><button class="button" type="submit">Join the list ↗</button></form><p id="formMessage" role="status" style="min-height:20px;margin-bottom:0"></p></div></section>
+</main>
+<footer><div class="container footer-row"><a class="logo" href="#home">the sunday <span>edit.</span></a><span>© 2026 The Sunday Edit. Fictional blog concept.</span><div class="footer-links"><a href="#stories">Stories</a><a href="#about">About</a><a href="mailto:hello@sundayedit.example">Contact</a></div></div></footer>
+
+<div class="reader-backdrop" id="readerBackdrop" aria-hidden="true"><article class="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle"><button class="reader-close" id="readerClose" aria-label="Close article">×</button><span class="category" id="readerCategory">Journal</span><h2 id="readerTitle"></h2><div class="reader-meta" id="readerMeta"></div><img id="readerImage" src="" alt=""><div id="readerText"></div></article></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const articleData={
+ style:{category:"Culture & Style",title:"The joy of finding your own kind of style",meta:"Maya Ellis · 6 min read",image:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85",paragraphs:["Personal style is less about following every new trend and more about noticing what makes you feel comfortable, confident and curious. It can take time to figure out what you enjoy, and that is part of the fun.","Start by paying attention to the colours, shapes and objects you naturally return to. Keep the things that feel useful or meaningful, and let the rest go. A thoughtful collection often says more than a crowded one.","There is no final destination. Your taste can change as you learn, travel, meet people and experience new things. Leave room for that change."]},
+ food:{category:"Food & Living",title:"A slower approach to everyday cooking",meta:"The Sunday Edit · 4 min read",image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85",paragraphs:["Cooking does not need to become another race against the clock. A little planning can make the everyday process calmer: choose a few ingredients you enjoy, prepare what you can ahead of time and keep the method simple.","Try building a meal around one fresh ingredient. Add a grain, a source of protein and something bright or crunchy. Small combinations can be satisfying without requiring a complicated recipe.","Most importantly, make the process your own. Put on music, share the work or take a moment to enjoy the result."]},
+ ideas:{category:"Creativity",title:"Give your ideas a little room to grow",meta:"The Sunday Edit · 5 min read",image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85",paragraphs:["Good ideas rarely arrive on command. They often appear when you give yourself time to notice things, make connections and experiment without needing every attempt to become a finished project.","Keep a notebook or a simple note on your phone. Collect questions, sketches, interesting phrases and half-formed thoughts. You do not have to organise everything immediately.","When you return to those notes later, you may spot a connection you missed. Creativity grows through curiosity and practice, not pressure."]},
+ morning:{category:"Wellbeing",title:"Finding a gentler start to your day",meta:"The Sunday Edit · 3 min read",image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85",paragraphs:["A calmer morning does not require a perfect routine. It can begin with one small choice: opening the curtains, drinking some water or giving yourself a few minutes before checking notifications.","Choose something realistic that fits your day. A routine should support you, not become another list of things to feel behind on.","Some mornings will be busy. That is normal. The goal is not perfection; it is finding a small moment that helps you begin with intention."]},
+ spaces:{category:"Culture",title:"Why local creative spaces matter",meta:"The Sunday Edit · 5 min read",image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=85",paragraphs:["Creative spaces give people somewhere to exchange ideas, learn from one another and make things together. They might be studios, libraries, community rooms, workshops or small independent shops.","Their value is not only in what gets produced. A welcoming space can help someone discover a new interest, meet a collaborator or feel that their ideas belong somewhere.","Supporting these places can be as simple as attending an event, sharing their work or telling someone they exist."]},
+ season:{category:"Food",title:"The beauty of cooking with the season",meta:"The Sunday Edit · 4 min read",image:"https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1000&q=85",paragraphs:["Seasonal cooking starts with paying attention to what is fresh and available around you. It can make shopping more interesting and give familiar meals a new direction.","Pick one ingredient and let it guide the menu. Look for simple ways to prepare it, then add flavours and textures that work well together.","There is no need to follow strict rules. Use what is available, make substitutions and enjoy discovering new combinations."]}
+};
+const backdrop=document.getElementById("readerBackdrop");
+function openArticle(key){const article=articleData[key];if(!article)return;document.getElementById("readerCategory").textContent=article.category;document.getElementById("readerTitle").textContent=article.title;document.getElementById("readerMeta").textContent=article.meta;document.getElementById("readerImage").src=article.image;document.getElementById("readerImage").alt=article.title;document.getElementById("readerText").innerHTML=article.paragraphs.map(p=>"<p>"+p+"</p>").join("");backdrop.classList.add("open");backdrop.setAttribute("aria-hidden","false");document.getElementById("readerClose").focus();document.body.style.overflow="hidden"}
+function closeArticle(){backdrop.classList.remove("open");backdrop.setAttribute("aria-hidden","true");document.body.style.overflow="";document.getElementById("readerClose").blur()}
+document.querySelectorAll(".read-button").forEach(button=>button.addEventListener("click",()=>openArticle(button.dataset.article)));
+document.getElementById("readerClose").addEventListener("click",closeArticle);
+backdrop.addEventListener("click",event=>{if(event.target===backdrop)closeArticle()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&backdrop.classList.contains("open"))closeArticle()});
+document.querySelectorAll("[data-category-link]").forEach(link=>link.addEventListener("click",()=>{const category=link.dataset.categoryLink;let shown=0;document.querySelectorAll("[data-latest-category]").forEach(card=>{const match=card.dataset.latestCategory===category;card.style.display=match?"flex":"none";if(match)shown++});document.getElementById("filterMessage").textContent=shown?`Showing ${category} stories. Reload the page to see all latest stories.`:`No ${category} stories in this sample yet.`}));
+document.getElementById("newsForm").addEventListener("submit",event=>{event.preventDefault();document.getElementById("formMessage").textContent="Thanks for joining! This demo does not save email addresses.";event.target.reset()});
+const menuToggle=document.getElementById("menuToggle"),navLinks=document.getElementById("navLinks");
+menuToggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.textContent=open?"×":"☰"});
+navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{navLinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰"}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
